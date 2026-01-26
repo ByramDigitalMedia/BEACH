@@ -517,6 +517,30 @@ NOV 16 2025
     </footer>
 
     <script src="main.js"></script>
+
+    <script>
+  const beachModal = document.getElementById('beachPurchaseModal');
+
+  function openBeachModal() {
+    beachModal.classList.add('show');
+  }
+
+  function closeBeachModal() {
+    beachModal.classList.remove('show');
+    localStorage.setItem('beachModalSeen', 'true');
+  }
+
+  window.addEventListener('load', () => {
+    if (!localStorage.getItem('beachModalSeen')) {
+      setTimeout(openBeachModal, 1800); // slower, relaxed timing
+    }
+  });
+
+  beachModal.addEventListener('click', (e) => {
+    if (e.target === beachModal) closeBeachModal();
+  });
+</script>
+
 </body>
 
 </html>
