@@ -518,8 +518,9 @@ NOV 16 2025
 
     <script src="main.js"></script>
 
-    <script>
+   <script>
   const beachModal = document.getElementById('beachPurchaseModal');
+  const today = new Date().toDateString();
 
   function openBeachModal() {
     beachModal.classList.add('show');
@@ -527,12 +528,12 @@ NOV 16 2025
 
   function closeBeachModal() {
     beachModal.classList.remove('show');
-    localStorage.setItem('beachModalSeen', 'true');
+    localStorage.setItem('beachModalSeenDate', today);
   }
 
   window.addEventListener('load', () => {
-    if (!localStorage.getItem('beachModalSeen')) {
-      setTimeout(openBeachModal, 1800); // slower, relaxed timing
+    if (localStorage.getItem('beachModalSeenDate') !== today) {
+      setTimeout(openBeachModal, 1800);
     }
   });
 
@@ -540,6 +541,7 @@ NOV 16 2025
     if (e.target === beachModal) closeBeachModal();
   });
 </script>
+
 
 </body>
 
